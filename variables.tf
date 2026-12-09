@@ -13,6 +13,9 @@ Optional:
     - subnet_ids
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -26,6 +29,10 @@ EOT
     selector = list(object({
       labels    = optional(map(string))
       namespace = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {
